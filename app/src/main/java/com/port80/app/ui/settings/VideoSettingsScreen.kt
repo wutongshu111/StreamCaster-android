@@ -65,12 +65,12 @@ fun VideoSettingsScreen(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("Video Settings") },
+                title = { Text("视频设置") },
                 navigationIcon = {
                     IconButton(onClick = onNavigateBack) {
                         Icon(
                             imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                            contentDescription = "Navigate back"
+                            contentDescription = "返回"
                         )
                     }
                 }
@@ -86,7 +86,7 @@ fun VideoSettingsScreen(
         ) {
             // ── Resolution ──────────────────────────────────────────
 
-            SectionHeader("Resolution")
+            SectionHeader("分辨率")
 
             ResolutionPicker(
                 selected = currentResolution,
@@ -96,7 +96,7 @@ fun VideoSettingsScreen(
 
             // ── Frame Rate ──────────────────────────────────────────
 
-            SectionHeader("Frame Rate")
+            SectionHeader("帧率")
 
             FpsPicker(
                 selected = currentFps,
@@ -106,7 +106,7 @@ fun VideoSettingsScreen(
 
             // ── Video Bitrate ───────────────────────────────────────
 
-            SectionHeader("Video Bitrate")
+            SectionHeader("视频码率")
 
             BitrateSlider(
                 currentKbps = currentBitrate,
@@ -117,7 +117,7 @@ fun VideoSettingsScreen(
 
             // ── Keyframe Interval ───────────────────────────────────
 
-            SectionHeader("Keyframe Interval")
+            SectionHeader("关键帧间隔")
 
             KeyframeIntervalSlider(
                 currentSec = currentKeyframeInterval,
@@ -166,7 +166,7 @@ private fun ResolutionPicker(
             value = selected.toString(),
             onValueChange = {},
             readOnly = true,
-            label = { Text("Resolution") },
+            label = { Text("分辨率") },
             trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded) },
             modifier = Modifier
                 .menuAnchor(MenuAnchorType.PrimaryNotEditable)
@@ -207,7 +207,7 @@ private fun FpsPicker(
             value = "$selected fps",
             onValueChange = {},
             readOnly = true,
-            label = { Text("Frame rate") },
+            label = { Text("帧率") },
             trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded) },
             modifier = Modifier
                 .menuAnchor(MenuAnchorType.PrimaryNotEditable)

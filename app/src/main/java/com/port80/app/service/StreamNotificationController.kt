@@ -60,11 +60,11 @@ class StreamNotificationController @Inject constructor(
         when (state) {
             is StreamState.Idle, is StreamState.Previewing -> {
                 builder.setContentTitle("StreamCaster")
-                    .setContentText("Ready to stream")
+                    .setContentText("准备推流")
             }
             is StreamState.Connecting -> {
-                builder.setContentTitle("Connecting...")
-                    .setContentText("Establishing RTMP connection")
+                builder.setContentTitle("正在连接")
+                    .setContentText("正在建立 RTMP 连接")
             }
             is StreamState.Live -> {
                 val duration = formatDuration(stats.durationMs)
@@ -87,7 +87,7 @@ class StreamNotificationController @Inject constructor(
             }
             is StreamState.Reconnecting -> {
                 builder.setContentTitle("Reconnecting...")
-                    .setContentText("Attempt ${state.attempt + 1}/${state.maxAttempts} \u2022 Retry in ${state.nextRetryMs / 1000}s")
+                    .setContentText("第 ${state.attempt + 1}/${state.maxAttempts} 次尝试 \u2022 ${state.nextRetryMs / 1000} 秒后重试")
                     .addAction(
                         android.R.drawable.ic_media_pause,
                         "Stop",
@@ -95,12 +95,12 @@ class StreamNotificationController @Inject constructor(
                     )
             }
             is StreamState.Stopping -> {
-                builder.setContentTitle("Stopping...")
-                    .setContentText("Finalizing stream")
+                builder.setContentTitle("正在停止")
+                    .setContentText("正在结束推流")
             }
             is StreamState.Stopped -> {
-                builder.setContentTitle("Stream Ended")
-                    .setContentText("Reason: ${state.reason.name.lowercase().replace('_', ' ')}")
+                builder.setContentTitle("推流已结束")
+                    .setContentText("原因：${state.reason.name.lowercase().replace('_', ' ')}")
                     .setOngoing(false)
             }
         }
@@ -115,7 +115,7 @@ class StreamNotificationController @Inject constructor(
                 "Streaming Service",
                 NotificationManager.IMPORTANCE_LOW
             ).apply {
-                description = "Shows streaming status while StreamCaster is live"
+                description = "直播推流器运行时显示推流状态"
                 setShowBadge(false)
             }
             notificationManager.createNotificationChannel(channel)

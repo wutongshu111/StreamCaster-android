@@ -84,7 +84,7 @@ fun MinimalStreamingOverlay(
         ) {
             // Pulsing LIVE indicator
             Text(
-                text = "● LIVE",
+                text = "● 直播中",
                 color = Color.Red,
                 fontSize = 28.sp,
                 modifier = Modifier.alpha(pulseAlpha)
@@ -126,7 +126,7 @@ fun MinimalStreamingOverlay(
             ) {
                 Icon(
                     imageVector = if (isMuted) Icons.Filled.MicOff else Icons.Filled.Mic,
-                    contentDescription = if (isMuted) "Unmute" else "Mute"
+                    contentDescription = if (isMuted) "取消静音" else "静音"
                 )
             }
 
@@ -139,7 +139,7 @@ fun MinimalStreamingOverlay(
             ) {
                 Icon(
                     imageVector = Icons.Filled.Stop,
-                    contentDescription = "Stop stream",
+                    contentDescription = "停止推流",
                     modifier = Modifier.size(28.dp)
                 )
             }
@@ -153,14 +153,14 @@ fun MinimalStreamingOverlay(
             ) {
                 Icon(
                     imageVector = Icons.Filled.Visibility,
-                    contentDescription = "Restore preview"
+                    contentDescription = "恢复画面预览"
                 )
             }
         }
 
         // Hint at the top
         Text(
-            text = "Tap anywhere to restore preview",
+            text = "点击任意位置恢复画面预览",
             color = Color.White.copy(alpha = 0.4f),
             fontSize = 12.sp,
             modifier = Modifier

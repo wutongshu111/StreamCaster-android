@@ -118,20 +118,19 @@ object TransportSecurity {
      * The UI should show this and require explicit user consent before connecting.
      */
     fun getPlainRtmpWarning(): String {
-        return "This URL uses unencrypted RTMP. Your stream key and " +
-               "credentials will be sent in cleartext, which means anyone " +
-               "on the same network could intercept them.\n\n" +
-               "For security, use RTMPS (rtmps://) if your streaming service supports it.\n\n" +
-               "Do you want to continue with the unencrypted connection?"
+        return "此地址使用未加密的 RTMP。推流密钥和认证信息会以明文传输，" +
+               "同一网络上的其他人可能截获这些信息。\n\n" +
+               "为确保安全，如果推流服务支持，请使用 RTMPS（rtmps://）。\n\n" +
+               "是否仍然使用未加密连接继续？"
     }
 
     /**
      * Get a user-friendly warning for SRT without passphrase encryption.
      */
     fun getUnencryptedSrtWarning(): String {
-        return "This SRT connection has no passphrase set. While SRT provides " +
-               "reliable transport, the stream data will not be encrypted.\n\n" +
-               "Consider adding a passphrase in the endpoint settings for encryption.\n\n" +
-               "Do you want to continue without encryption?"
+        return "此 SRT 连接未设置加密口令。虽然 SRT 可提供可靠传输，" +
+               "但推流数据不会被加密。\n\n" +
+               "建议在端点设置中添加口令以启用加密。\n\n" +
+               "是否仍然在不加密的情况下继续？"
     }
 }

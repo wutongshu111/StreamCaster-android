@@ -17,16 +17,16 @@ fun PlainRtmpWarningDialog(
 ) {
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Unencrypted Connection") },
+        title = { Text("未加密连接") },
         text = { Text(TransportSecurity.getPlainRtmpWarning()) },
         confirmButton = {
             TextButton(onClick = onConfirm) {
-                Text("Connect Anyway")
+                Text("仍然连接")
             }
         },
         dismissButton = {
             TextButton(onClick = onDismiss) {
-                Text("Cancel")
+                Text("取消")
             }
         }
     )

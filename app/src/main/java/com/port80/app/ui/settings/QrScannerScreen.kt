@@ -84,10 +84,10 @@ fun QrScannerScreen(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("Scan Endpoint QR") },
+                title = { Text("扫描推流端点二维码") },
                 navigationIcon = {
                     IconButton(onClick = onNavigateBack) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Navigate back")
+                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "返回")
                     }
                 }
             )
@@ -107,16 +107,16 @@ fun QrScannerScreen(
                     modifier = Modifier.padding(24.dp)
                 ) {
                     Text(
-                        text = "Camera permission is needed to scan endpoint QR codes.",
+                        text = "需要相机权限才能扫描推流端点二维码。",
                         style = MaterialTheme.typography.bodyLarge
                     )
                     Spacer(modifier = Modifier.height(16.dp))
                     Button(onClick = { permissionLauncher.launch(Manifest.permission.CAMERA) }) {
-                        Text("Grant Camera Permission")
+                        Text("授予相机权限")
                     }
                     Spacer(modifier = Modifier.height(8.dp))
                     Button(onClick = onNavigateBack) {
-                        Text("Enter Manually")
+                        Text("手动输入")
                     }
                 }
             }

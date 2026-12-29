@@ -98,12 +98,12 @@ fun EndpointScreen(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("Streaming Endpoints") },
+                title = { Text("推流端点") },
                 navigationIcon = {
                     IconButton(onClick = onNavigateBack) {
                         Icon(
                             imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                            contentDescription = "Navigate back"
+                            contentDescription = "返回"
                         )
                     }
                 }
@@ -112,7 +112,7 @@ fun EndpointScreen(
         // Floating button opens a small chooser: manual entry or QR scan.
         floatingActionButton = {
             FloatingActionButton(onClick = { showAddOptions = true }) {
-                Icon(Icons.Default.Add, contentDescription = "Add profile")
+                Icon(Icons.Default.Add, contentDescription = "添加配置")
             }
         }
     ) { innerPadding ->
@@ -185,12 +185,12 @@ fun EndpointScreen(
     when (val state = importDialogState) {
         EndpointImportDialogState.None -> Unit
         EndpointImportDialogState.BlockedStreamActive -> MessageDialog(
-            title = "Scanner Unavailable",
-            message = "Stop the current stream before scanning a QR code.",
+            title = "无法使用扫码器",
+            message = "扫码前请先停止当前推流。",
             onDismiss = { viewModel.dismissImportDialog() }
         )
         is EndpointImportDialogState.InvalidPayload -> MessageDialog(
-            title = "Invalid QR Code",
+            title = "二维码无效",
             message = state.reason,
             onDismiss = { viewModel.dismissImportDialog() }
         )
@@ -220,11 +220,11 @@ private fun AddEndpointOptionsDialog(
 ) {
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Add Endpoint") },
+        title = { Text("添加端点") },
         text = {
             Column {
                 TextButton(onClick = onManualEntry, modifier = Modifier.fillMaxWidth()) {
-                    Text("Manual Entry")
+                    Text("手动输入")
                 }
                 TextButton(
                     onClick = onScanQr,
@@ -233,17 +233,17 @@ private fun AddEndpointOptionsDialog(
                 ) {
                     Icon(Icons.Default.QrCodeScanner, contentDescription = null)
                     Spacer(modifier = Modifier.width(8.dp))
-                    Text("Scan QR Code")
+                    Text("扫描二维码")
                 }
                 if (!hasCamera) {
                     Text(
-                        text = "This device has no camera, so QR scanning is unavailable.",
+                        text = "此设备没有相机，因此无法扫描二维码。",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 } else if (isStreamActive) {
                     Text(
-                        text = "Stop the current stream or preview before scanning.",
+                        text = "扫描前请先停止推流或画面预览。",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -252,7 +252,7 @@ private fun AddEndpointOptionsDialog(
         },
         confirmButton = {},
         dismissButton = {
-            TextButton(onClick = onDismiss) { Text("Cancel") }
+            TextButton(onClick = onDismiss) { Text("取消") }
         }
     )
 }
@@ -269,7 +269,7 @@ private fun MessageDialog(
         title = { Text(title) },
         text = { Text(message) },
         confirmButton = {
-            TextButton(onClick = onDismiss) { Text("OK") }
+            TextButton(onClick = onDismiss) { Text("确定") }
         }
     )
 }
@@ -283,15 +283,15 @@ private fun ConfirmDuplicateDialog(
 ) {
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Update Existing Endpoint?") },
+        title = { Text("更新现有端点？") },
         text = {
-            Text("A matching endpoint named \"$existingName\" already exists. Update its URL and credentials with the scanned values?")
+            Text("已存在名为“$existingName”的匹配端点。是否使用扫码得到的网址和凭据更新它？")
         },
         confirmButton = {
-            TextButton(onClick = onConfirm) { Text("Update") }
+            TextButton(onClick = onConfirm) { Text("更新") }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss) { Text("Cancel") }
+            TextButton(onClick = onDismiss) { Text("取消") }
         }
     )
 }
@@ -305,13 +305,13 @@ private fun ConfirmDefaultDialog(
 ) {
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Set as Default?") },
-        text = { Text("The QR code requests this endpoint as the default. Apply that setting?") },
+        title = { Text("设为默认端点？") },
+        text = { Text("二维码指定此端点为默认端点，是否应用该设置？") },
         confirmButton = {
-            TextButton(onClick = onConfirm) { Text("Set Default") }
+            TextButton(onClick = onConfirm) { Text("设为默认") }
         },
         dismissButton = {
-            TextButton(onClick = onSkip) { Text("Not Now") }
+            TextButton(onClick = onSkip) { Text("暂不设置") }
         }
     )
 }
@@ -351,7 +351,7 @@ private fun ProfileCard(
             ) {
                 // Profile name (or a placeholder if the user left it blank).
                 Text(
-                    text = profile.name.ifBlank { "Unnamed profile" },
+                    text = profile.name.ifBlank { "未命名配置" },
                     style = MaterialTheme.typography.titleMedium,
                     modifier = Modifier.weight(1f)
                 )
@@ -360,7 +360,7 @@ private fun ProfileCard(
                 IconButton(onClick = onSetDefault) {
                     Icon(
                         imageVector = Icons.Default.Star,
-                        contentDescription = if (profile.isDefault) "Default profile" else "Set as default",
+                        contentDescription = if (profile.isDefault) "默认配置" else "设为默认",
                         tint = if (profile.isDefault) {
                             MaterialTheme.colorScheme.primary
                         } else {
@@ -371,14 +371,14 @@ private fun ProfileCard(
 
                 // Edit button
                 IconButton(onClick = onEdit) {
-                    Icon(Icons.Default.Edit, contentDescription = "Edit profile")
+                    Icon(Icons.Default.Edit, contentDescription = "编辑配置")
                 }
 
                 // Delete button
                 IconButton(onClick = onDelete) {
                     Icon(
                         Icons.Default.Delete,
-                        contentDescription = "Delete profile",
+                        contentDescription = "删除配置",
                         tint = MaterialTheme.colorScheme.error
                     )
                 }
@@ -417,7 +417,7 @@ private fun ProfileCard(
             if (profile.isDefault) {
                 Spacer(modifier = Modifier.height(4.dp))
                 Text(
-                    text = "Default",
+                    text = "默认",
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.primary
                 )
@@ -476,7 +476,7 @@ private fun EditProfileDialog(
     AlertDialog(
         onDismissRequest = onDismiss,
         title = {
-            Text(if (isNewProfile) "New Endpoint" else "Edit Endpoint")
+            Text(if (isNewProfile) "新建端点" else "编辑端点")
         },
         text = {
             Column(
@@ -486,8 +486,8 @@ private fun EditProfileDialog(
                 OutlinedTextField(
                     value = name,
                     onValueChange = { name = it },
-                    label = { Text("Profile Name") },
-                    placeholder = { Text("e.g., My YouTube Channel") },
+                    label = { Text("配置名称") },
+                    placeholder = { Text("例如：我的直播频道") },
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth()
                 )
@@ -498,7 +498,7 @@ private fun EditProfileDialog(
                 OutlinedTextField(
                     value = url,
                     onValueChange = { url = it },
-                    label = { Text("Server URL") },
+                    label = { Text("服务器地址") },
                     placeholder = {
                         Text(
                             if (isSrt) "srt://ingest.example.com:9000"
@@ -513,7 +513,7 @@ private fun EditProfileDialog(
                 if (url.isNotBlank()) {
                     Spacer(modifier = Modifier.height(4.dp))
                     Text(
-                        text = "Protocol: ${detectedProtocol.name}",
+                        text = "协议：${detectedProtocol.name}",
                         style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.primary
                     )
@@ -523,7 +523,7 @@ private fun EditProfileDialog(
 
                 // ── Video Codec picker ──────────────────────────
                 Text(
-                    text = "Video Codec",
+                    text = "视频编码",
                     style = MaterialTheme.typography.titleSmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -546,7 +546,7 @@ private fun EditProfileDialog(
                 }
                 if (videoCodec.isEnhancedRtmp() && !isSrt) {
                     Text(
-                        text = "⚠ Enhanced RTMP — ensure your server supports ${videoCodec.displayName()}",
+                        text = "⚠ 增强型 RTMP — 请确认服务器支持 ${videoCodec.displayName()}",
                         style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.error
                     )
@@ -559,7 +559,7 @@ private fun EditProfileDialog(
                     OutlinedTextField(
                         value = streamKey,
                         onValueChange = { streamKey = it },
-                        label = { Text("Stream Key") },
+                        label = { Text("推流密钥") },
                         singleLine = true,
                         visualTransformation = if (streamKeyVisible) {
                             VisualTransformation.None
@@ -568,7 +568,7 @@ private fun EditProfileDialog(
                         },
                         trailingIcon = {
                             TextButton(onClick = { streamKeyVisible = !streamKeyVisible }) {
-                                Text(if (streamKeyVisible) "Hide" else "Show")
+                                Text(if (streamKeyVisible) "隐藏" else "显示")
                             }
                         },
                         modifier = Modifier.fillMaxWidth()
@@ -577,7 +577,7 @@ private fun EditProfileDialog(
                     Spacer(modifier = Modifier.height(16.dp))
 
                     Text(
-                        text = "Optional Authentication",
+                        text = "可选认证",
                         style = MaterialTheme.typography.titleSmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -587,7 +587,7 @@ private fun EditProfileDialog(
                     OutlinedTextField(
                         value = username,
                         onValueChange = { username = it },
-                        label = { Text("Username") },
+                        label = { Text("用户名") },
                         singleLine = true,
                         modifier = Modifier.fillMaxWidth()
                     )
@@ -597,7 +597,7 @@ private fun EditProfileDialog(
                     OutlinedTextField(
                         value = password,
                         onValueChange = { password = it },
-                        label = { Text("Password") },
+                        label = { Text("密码") },
                         singleLine = true,
                         visualTransformation = if (passwordVisible) {
                             VisualTransformation.None
@@ -606,7 +606,7 @@ private fun EditProfileDialog(
                         },
                         trailingIcon = {
                             TextButton(onClick = { passwordVisible = !passwordVisible }) {
-                                Text(if (passwordVisible) "Hide" else "Show")
+                                Text(if (passwordVisible) "隐藏" else "显示")
                             }
                         },
                         modifier = Modifier.fillMaxWidth()
@@ -618,8 +618,8 @@ private fun EditProfileDialog(
                     OutlinedTextField(
                         value = srtPassphrase,
                         onValueChange = { srtPassphrase = it },
-                        label = { Text("Passphrase (optional)") },
-                        placeholder = { Text("10–79 characters for AES encryption") },
+                        label = { Text("加密口令（可选）") },
+                        placeholder = { Text("用于 AES 加密，长度为 10–79 个字符") },
                         singleLine = true,
                         visualTransformation = if (passphraseVisible) {
                             VisualTransformation.None
@@ -628,7 +628,7 @@ private fun EditProfileDialog(
                         },
                         trailingIcon = {
                             TextButton(onClick = { passphraseVisible = !passphraseVisible }) {
-                                Text(if (passphraseVisible) "Hide" else "Show")
+                                Text(if (passphraseVisible) "隐藏" else "显示")
                             }
                         },
                         modifier = Modifier.fillMaxWidth()
@@ -639,7 +639,7 @@ private fun EditProfileDialog(
                     // AES key length (only shown when passphrase is set)
                     if (srtPassphrase.isNotBlank()) {
                         Text(
-                            text = "Encryption Key Length",
+                            text = "加密密钥长度",
                             style = MaterialTheme.typography.titleSmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -665,7 +665,7 @@ private fun EditProfileDialog(
                     OutlinedTextField(
                         value = srtLatencyMs,
                         onValueChange = { srtLatencyMs = it },
-                        label = { Text("Latency (ms)") },
+                        label = { Text("延迟（毫秒）") },
                         placeholder = { Text("120") },
                         singleLine = true,
                         modifier = Modifier.fillMaxWidth()
@@ -675,7 +675,7 @@ private fun EditProfileDialog(
 
                     // SRT Mode picker
                     Text(
-                        text = "Connection Mode",
+                        text = "连接模式",
                         style = MaterialTheme.typography.titleSmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -708,10 +708,10 @@ private fun EditProfileDialog(
                     OutlinedTextField(
                         value = srtStreamId,
                         onValueChange = { srtStreamId = it },
-                        label = { Text("Stream ID (optional)") },
+                        label = { Text("流 ID（可选）") },
                         placeholder = { Text("#!::m=publish,r=live/stream") },
                         supportingText = {
-                            Text("SRT Access Control format. Defaults to publish mode if blank.")
+                            Text("SRT 访问控制格式。留空时默认使用发布模式。")
                         },
                         singleLine = true,
                         modifier = Modifier.fillMaxWidth()
@@ -743,12 +743,12 @@ private fun EditProfileDialog(
                 // SRT: only name + url required. RTMP: name + url + streamKey.
                 enabled = name.isNotBlank() && url.isNotBlank() && (isSrt || streamKey.isNotBlank())
             ) {
-                Text("Save")
+                Text("保存")
             }
         },
         dismissButton = {
             TextButton(onClick = onDismiss) {
-                Text("Cancel")
+                Text("取消")
             }
         }
     )
@@ -765,18 +765,18 @@ private fun DeleteConfirmationDialog(
 ) {
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Delete Profile") },
+        title = { Text("删除配置") },
         text = {
-            Text("Are you sure you want to delete \"$profileName\"? This cannot be undone.")
+            Text("确定要删除“$profileName”吗？此操作无法撤销。")
         },
         confirmButton = {
             TextButton(onClick = onConfirm) {
-                Text("Delete", color = MaterialTheme.colorScheme.error)
+                Text("删除", color = MaterialTheme.colorScheme.error)
             }
         },
         dismissButton = {
             TextButton(onClick = onDismiss) {
-                Text("Cancel")
+                Text("取消")
             }
         }
     )
@@ -794,12 +794,12 @@ private fun EmptyState() {
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         Text(
-            text = "No Endpoints Configured",
+            text = "尚未配置推流端点",
             style = MaterialTheme.typography.titleLarge
         )
         Spacer(modifier = Modifier.height(8.dp))
         Text(
-            text = "Tap + to add your first streaming destination.",
+            text = "点击 + 添加第一个推流目标。",
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )

@@ -76,7 +76,7 @@ fun CameraPreview(
 @Composable
 fun CameraPreviewPlaceholder(
     modifier: Modifier = Modifier,
-    message: String = "Camera preview will appear here"
+    message: String = "相机画面将在这里显示"
 ) {
     Box(
         modifier = modifier

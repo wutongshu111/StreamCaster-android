@@ -29,16 +29,16 @@ fun BatteryOptimizationGuide(
     if (isOptimized) {
         AlertDialog(
             onDismissRequest = onDismiss,
-            title = { Text("Battery Optimization") },
+            title = { Text("电池优化") },
             text = { Text(getBatteryGuideText()) },
             confirmButton = {
                 TextButton(onClick = {
                     openBatterySettings(context)
                     onDismiss()
-                }) { Text("Open Settings") }
+                }) { Text("打开设置") }
             },
             dismissButton = {
-                TextButton(onClick = onDismiss) { Text("Later") }
+                TextButton(onClick = onDismiss) { Text("稍后") }
             }
         )
     }
@@ -69,23 +69,21 @@ fun getBatteryGuideText(): String {
     val manufacturer = Build.MANUFACTURER.lowercase()
     return when {
         manufacturer.contains("samsung") ->
-            "Samsung devices may kill background apps. " +
-                "Go to Settings → Apps → StreamCaster → Battery → Unrestricted " +
-                "to prevent stream interruptions."
+            "三星设备可能会结束后台应用。" +
+                "请前往“设置 → 应用 → 直播推流器 → 电池 → 不受限制”，" +
+                "以避免推流中断。"
         manufacturer.contains("xiaomi") || manufacturer.contains("redmi") ->
-            "Xiaomi/Redmi devices aggressively kill background apps. " +
-                "Go to Settings → Apps → StreamCaster → Autostart and " +
-                "Battery Saver → No Restrictions."
+            "小米/红米设备可能会强制结束后台应用。" +
+                "请前往“设置 → 应用 → 直播推流器 → 自启动”和" +
+                "“省电策略 → 无限制”。"
         manufacturer.contains("huawei") || manufacturer.contains("honor") ->
-            "Huawei/Honor devices may stop background streaming. " +
-                "Go to Settings → Apps → StreamCaster → Battery → Unmanaged."
+            "华为/荣耀设备可能会停止后台推流。" +
+                "请前往“设置 → 应用 → 直播推流器 → 电池 → 不受管理”。"
         manufacturer.contains("oppo") || manufacturer.contains("realme") ||
             manufacturer.contains("oneplus") ->
-            "Go to Settings → Battery → App Battery Management → StreamCaster → " +
-                "Don't Optimize."
+            "请前往“设置 → 电池 → 应用耗电管理 → 直播推流器”，" +
+                "选择“不优化”。"
         else ->
-            "To prevent your device from stopping the stream in the background, " +
-                "please disable battery optimization for StreamCaster in your " +
-                "device settings."
+            "为避免设备在后台停止推流，请在系统设置中关闭直播推流器的电池优化。"
     }
 }

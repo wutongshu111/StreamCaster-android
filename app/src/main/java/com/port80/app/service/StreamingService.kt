@@ -897,7 +897,7 @@ class StreamingService : Service(), StreamingServiceControl, ConnectChecker {
                 "Streaming Service",
                 NotificationManager.IMPORTANCE_LOW
             ).apply {
-                description = "Shows streaming status while StreamCaster is live"
+                description = "直播推流器运行时显示推流状态"
             }
             val manager = getSystemService(NotificationManager::class.java)
             manager.createNotificationChannel(channel)
@@ -911,7 +911,7 @@ class StreamingService : Service(), StreamingServiceControl, ConnectChecker {
     private fun createBasicNotification() =
         NotificationCompat.Builder(this, NotificationController.CHANNEL_ID)
             .setContentTitle("StreamCaster")
-            .setContentText("Preparing to stream...")
+            .setContentText("正在准备推流...")
             .setSmallIcon(android.R.drawable.ic_media_play)
             .setOngoing(true)
             .setContentIntent(NotificationController.openActivityIntent(this))

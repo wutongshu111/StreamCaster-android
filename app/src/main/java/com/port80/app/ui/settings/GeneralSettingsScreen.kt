@@ -67,12 +67,12 @@ fun GeneralSettingsScreen(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("General Settings") },
+                title = { Text("通用设置") },
                 navigationIcon = {
                     IconButton(onClick = onNavigateBack) {
                         Icon(
                             imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                            contentDescription = "Navigate back"
+                            contentDescription = "返回"
                         )
                     }
                 }
@@ -88,25 +88,25 @@ fun GeneralSettingsScreen(
         ) {
             // ── Streaming ───────────────────────────────────────────
 
-            SectionHeader("Streaming")
+            SectionHeader("推流")
 
             ToggleItem(
-                title = "Adaptive Bitrate",
-                description = "Automatically adjust bitrate based on network conditions",
+                title = "自适应码率",
+                description = "根据网络状况自动调整码率",
                 checked = abrEnabled,
                 onCheckedChange = { viewModel.setAbrEnabled(it) }
             )
 
             ToggleItem(
-                title = "Keep Screen On",
-                description = "Prevent the screen from dimming while streaming",
+                title = "保持屏幕常亮",
+                description = "推流时防止屏幕关闭或变暗",
                 checked = keepScreenOn,
                 onCheckedChange = { viewModel.setKeepScreenOn(it) }
             )
 
             // ── Camera ──────────────────────────────────────────────
 
-            SectionHeader("Camera")
+            SectionHeader("相机")
 
             CameraPicker(
                 selectedId = defaultCameraId,
@@ -122,7 +122,7 @@ fun GeneralSettingsScreen(
 
             // ── Orientation ─────────────────────────────────────────
 
-            SectionHeader("Orientation")
+            SectionHeader("屏幕方向")
 
             OrientationPicker(
                 selected = preferredOrientation,
@@ -137,11 +137,11 @@ fun GeneralSettingsScreen(
 
             // ── Battery ─────────────────────────────────────────────
 
-            SectionHeader("Battery")
+            SectionHeader("电量")
 
             BatteryThresholdSlider(
-                label = "Low Battery Warning",
-                description = "Show a warning when battery drops below this level",
+                label = "低电量警告",
+                description = "电量低于此水平时显示警告",
                 currentPercent = lowBattery,
                 minPercent = 3,
                 maxPercent = 30,
@@ -149,8 +149,8 @@ fun GeneralSettingsScreen(
             )
 
             BatteryThresholdSlider(
-                label = "Critical Battery Stop",
-                description = "Automatically stop streaming at this battery level",
+                label = "临界电量停止",
+                description = "电量低于此水平时自动停止推流",
                 currentPercent = criticalBattery,
                 minPercent = 1,
                 maxPercent = 15,
@@ -159,11 +159,11 @@ fun GeneralSettingsScreen(
 
             // ── Recording ───────────────────────────────────────────
 
-            SectionHeader("Recording")
+            SectionHeader("录像")
 
             ToggleItem(
-                title = "Local Recording",
-                description = "Save a local copy of the stream to device storage",
+                title = "本地录像",
+                description = "在设备存储中保存推流录像副本",
                 checked = recordingEnabled,
                 onCheckedChange = { viewModel.setLocalRecordingEnabled(it) }
             )
@@ -211,9 +211,9 @@ private fun CameraPicker(
     // If only one camera exists, show it as a non-interactive label.
     if (options.size <= 1) {
         ListItem(
-            headlineContent = { Text("Default Camera") },
+            headlineContent = { Text("默认相机") },
             supportingContent = {
-                Text(options.firstOrNull()?.second ?: "No camera available")
+                Text(options.firstOrNull()?.second ?: "没有可用相机")
             }
         )
         return
@@ -221,7 +221,7 @@ private fun CameraPicker(
 
     var expanded by remember { mutableStateOf(false) }
     val selectedLabel = options.firstOrNull { it.first == selectedId }?.second
-        ?: options.firstOrNull()?.second ?: "Back"
+        ?: options.firstOrNull()?.second ?: "后置"
 
     ExposedDropdownMenuBox(
         expanded = expanded,
@@ -231,7 +231,7 @@ private fun CameraPicker(
             value = selectedLabel,
             onValueChange = {},
             readOnly = true,
-            label = { Text("Default Camera") },
+            label = { Text("默认相机") },
             trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded) },
             modifier = Modifier
                 .menuAnchor(MenuAnchorType.PrimaryNotEditable)
@@ -262,13 +262,13 @@ private fun OrientationPicker(
     onSelected: (Int) -> Unit
 ) {
     val options = listOf(
-        ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED to "Auto (rotate freely)",
-        ActivityInfo.SCREEN_ORIENTATION_PORTRAIT to "Portrait (locked)",
-        ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE to "Landscape (locked)"
+        ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED to "自动（自由旋转）",
+        ActivityInfo.SCREEN_ORIENTATION_PORTRAIT to "竖屏（锁定）",
+        ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE to "横屏（锁定）"
     )
 
     var expanded by remember { mutableStateOf(false) }
-    val selectedLabel = options.firstOrNull { it.first == selected }?.second ?: "Auto (rotate freely)"
+    val selectedLabel = options.firstOrNull { it.first == selected }?.second ?: "自动（自由旋转）"
 
     ExposedDropdownMenuBox(
         expanded = expanded,
@@ -278,7 +278,7 @@ private fun OrientationPicker(
             value = selectedLabel,
             onValueChange = {},
             readOnly = true,
-            label = { Text("Preferred Orientation") },
+            label = { Text("首选方向") },
             trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded) },
             modifier = Modifier
                 .menuAnchor(MenuAnchorType.PrimaryNotEditable)
@@ -350,22 +350,22 @@ private fun StabilizationPicker(
 ) {
     // Always include OFF; filter others by device support
     val options = listOf(
-        StabilizationMode.OFF to "Off",
-        StabilizationMode.EIS to "Electronic (EIS)",
-        StabilizationMode.OIS to "Optical (OIS)"
+        StabilizationMode.OFF to "关闭",
+        StabilizationMode.EIS to "电子防抖（EIS）",
+        StabilizationMode.OIS to "光学防抖（OIS）"
     ).filter { it.first in supportedModes }
 
     // If only OFF is supported, show a non-interactive label
     if (options.size <= 1) {
         ListItem(
-            headlineContent = { Text("Image Stabilization") },
-            supportingContent = { Text("Not supported by this camera") }
+            headlineContent = { Text("画面防抖") },
+            supportingContent = { Text("当前相机不支持防抖") }
         )
         return
     }
 
     var expanded by remember { mutableStateOf(false) }
-    val selectedLabel = options.firstOrNull { it.first == selectedMode }?.second ?: "Off"
+    val selectedLabel = options.firstOrNull { it.first == selectedMode }?.second ?: "关闭"
 
     ExposedDropdownMenuBox(
         expanded = expanded,
@@ -375,7 +375,7 @@ private fun StabilizationPicker(
             value = selectedLabel,
             onValueChange = {},
             readOnly = true,
-            label = { Text("Image Stabilization") },
+            label = { Text("画面防抖") },
             trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded) },
             modifier = Modifier
                 .menuAnchor(MenuAnchorType.PrimaryNotEditable)
@@ -398,7 +398,7 @@ private fun StabilizationPicker(
         }
     }
     Text(
-        text = "EIS uses digital processing; OIS uses physical lens movement for smoother results",
+        text = "EIS 使用数字处理；OIS 使用光学镜头移动获得更平稳的画面",
         style = MaterialTheme.typography.bodySmall,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
         modifier = Modifier.padding(start = 16.dp, top = 4.dp, end = 16.dp)

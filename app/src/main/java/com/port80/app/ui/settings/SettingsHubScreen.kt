@@ -51,12 +51,12 @@ fun SettingsHubScreen(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("Settings") },
+                title = { Text("设置") },
                 navigationIcon = {
                     IconButton(onClick = onNavigateBack) {
                         Icon(
                             imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                            contentDescription = "Back"
+                            contentDescription = "返回"
                         )
                     }
                 }
@@ -71,26 +71,26 @@ fun SettingsHubScreen(
         ) {
             SettingsCategory(
                 icon = Icons.Filled.Call,
-                title = "Streaming Endpoints",
-                description = "Manage RTMP server profiles and stream keys",
+                title = "推流端点",
+                description = "管理 RTMP 服务器配置和推流密钥",
                 onClick = onNavigateToEndpoints
             )
             SettingsCategory(
                 icon = Icons.Filled.Create,
-                title = "Video",
-                description = "Resolution, frame rate, bitrate, keyframe interval",
+                title = "视频",
+                description = "分辨率、帧率、码率、关键帧间隔",
                 onClick = onNavigateToVideo
             )
             SettingsCategory(
                 icon = Icons.Filled.Refresh,
-                title = "Audio",
-                description = "Bitrate, sample rate, stereo/mono",
+                title = "音频",
+                description = "码率、采样率、立体声/单声道",
                 onClick = onNavigateToAudio
             )
             SettingsCategory(
                 icon = Icons.Filled.Settings,
-                title = "General",
-                description = "Adaptive bitrate, camera, orientation, battery thresholds",
+                title = "通用",
+                description = "自适应码率、相机、方向、电量阈值",
                 onClick = onNavigateToGeneral
             )
 

@@ -289,12 +289,12 @@ class Camera2CapabilityQuery @Inject constructor(
         val grouped = cameras.groupBy { it.facing }
         return grouped.flatMap { (facing, group) ->
             when {
-                facing == CameraFacing.FRONT && group.size == 1 -> group.map { it.copy(label = "Front") }
+                facing == CameraFacing.FRONT && group.size == 1 -> group.map { it.copy(label = "前置") }
                 facing == CameraFacing.FRONT -> group.mapIndexed { i, cam ->
-                    cam.copy(label = "Front ${i + 1}")
+                    cam.copy(label = "前置 ${i + 1}")
                 }
-                facing == CameraFacing.EXTERNAL -> group.map { it.copy(label = "External") }
-                group.size == 1 -> group.map { it.copy(label = "Back") }
+                facing == CameraFacing.EXTERNAL -> group.map { it.copy(label = "外接") }
+                group.size == 1 -> group.map { it.copy(label = "后置") }
                 else -> labelRearCameras(group)
             }
         }
@@ -308,7 +308,7 @@ class Camera2CapabilityQuery @Inject constructor(
         // If no focal length data at all, fall back to numbered labels
         if (rearCameras.all { it.focalLength == null }) {
             return rearCameras.mapIndexed { i, cam ->
-                cam.copy(label = "Back ${i + 1}")
+                cam.copy(label = "后置 ${i + 1}")
             }
         }
 
@@ -319,14 +319,14 @@ class Camera2CapabilityQuery @Inject constructor(
         return sorted.map { cam ->
             val fl = cam.focalLength
             val label = when {
-                fl == null -> "Back"
+                fl == null -> "后置"
                 sorted.size == 2 -> {
-                    if (cam == sorted.first()) "Wide" else "Telephoto"
+                    if (cam == sorted.first()) "广角" else "长焦"
                 }
-                fl < medianFocal * 0.7f -> "Ultra-Wide"
-                fl > medianFocal * 3.0f -> "Super Telephoto"
-                fl > medianFocal * 1.5f -> "Telephoto"
-                else -> "Wide"
+                fl < medianFocal * 0.7f -> "超广角"
+                fl > medianFocal * 3.0f -> "超级长焦"
+                fl > medianFocal * 1.5f -> "长焦"
+                else -> "广角"
             }
             cam.copy(label = label)
         }

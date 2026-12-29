@@ -54,7 +54,7 @@ fun StreamHud(
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             reconnectState?.let { state ->
                 HudBadge(
-                    text = "RECONNECTING ${state.attempt + 1}/${state.maxAttempts}",
+                    text = "正在重新连接 ${state.attempt + 1}/${state.maxAttempts}",
                     color = Color(0xFFFF8800)
                 )
             }

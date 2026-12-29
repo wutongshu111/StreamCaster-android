@@ -144,11 +144,11 @@ fun StreamScreen(
         viewModel.uiEvents.collectLatest { event ->
             when (event) {
                 StreamViewModel.UiEvent.ServiceDied -> {
-                    snackbarHostState.showSnackbar("Streaming service stopped unexpectedly")
+                    snackbarHostState.showSnackbar("推流服务意外停止")
                 }
 
                 StreamViewModel.UiEvent.NoProfilesConfigured -> {
-                    snackbarHostState.showSnackbar("No streaming endpoint configured")
+                    snackbarHostState.showSnackbar("尚未配置推流端点")
                 }
             }
         }
@@ -183,7 +183,7 @@ fun StreamScreen(
                 onDenied = {
                     if (!showMinimal) {
                         CameraPreviewPlaceholder(
-                            message = "Camera permission required for preview.\nTap Start to request permission."
+                            message = "预览画面需要相机权限。\n请点击开始以请求权限。"
                         )
                     }
                 }
@@ -303,9 +303,9 @@ private fun ControlPanel(
                 Icon(
                     imageVector = if (isStreaming) Icons.Filled.Stop else Icons.Filled.PlayArrow,
                     contentDescription = when {
-                        isStreaming -> "Stop stream"
-                        isPreviewing -> "Go live"
-                        else -> "Start stream"
+                        isStreaming -> "停止推流"
+                        isPreviewing -> "开始直播"
+                        else -> "开始推流"
                     },
                     modifier = Modifier.size(28.dp)
                 )
@@ -316,7 +316,7 @@ private fun ControlPanel(
         if (isStreaming) {
             ControlButton(
                 icon = if (isMuted) Icons.Filled.MicOff else Icons.Filled.Mic,
-                contentDescription = if (isMuted) "Unmute" else "Mute",
+                contentDescription = if (isMuted) "取消静音" else "静音",
                 onClick = { viewModel.toggleMute() }
             )
         }
@@ -335,7 +335,7 @@ private fun ControlPanel(
         if (isStreaming) {
             ControlButton(
                 icon = Icons.Filled.DarkMode,
-                contentDescription = "Minimal mode",
+                contentDescription = "极简模式",
                 onClick = onMinimalModeClick
             )
         }
@@ -344,7 +344,7 @@ private fun ControlPanel(
         if (!isStreaming) {
             ControlButton(
                 icon = Icons.Filled.Settings,
-                contentDescription = "Settings",
+                contentDescription = "设置",
                 onClick = onSettingsClick
             )
         }
@@ -413,7 +413,7 @@ private fun CameraSwitchButton(
         ) {
             Icon(
                 imageVector = Icons.Filled.Cameraswitch,
-                contentDescription = "Switch camera",
+                contentDescription = "切换相机",
                 tint = Color.White,
                 modifier = Modifier.size(24.dp)
             )
@@ -473,7 +473,7 @@ private fun EndpointSwitchButton(
             ) {
                 Icon(
                     imageVector = Icons.Filled.Podcasts,
-                    contentDescription = "Select endpoint",
+                    contentDescription = "选择推流端点",
                     tint = Color.White,
                     modifier = Modifier.size(24.dp)
                 )
@@ -495,7 +495,7 @@ private fun EndpointSwitchButton(
                                 {
                                     Icon(
                                         imageVector = Icons.Filled.Check,
-                                        contentDescription = "Selected",
+                                        contentDescription = "已选择",
                                         modifier = Modifier.size(18.dp)
                                     )
                                 }
@@ -535,11 +535,11 @@ private fun ConnectionStateLabel(
 ) {
     val (text, color) = when (state) {
         is StreamState.Idle -> "" to Color.Transparent
-        is StreamState.Previewing -> "Preview" to Color.White
-        is StreamState.Connecting -> "Connecting…" to Color.Yellow
-        is StreamState.Live -> "● LIVE" to Color.Red
-        is StreamState.Reconnecting -> "Reconnecting ${state.attempt + 1}/${state.maxAttempts}" to Color(0xFFFF8800)
-        is StreamState.Stopping -> "Stopping…" to Color.Yellow
+        is StreamState.Previewing -> "预览" to Color.White
+        is StreamState.Connecting -> "正在连接…" to Color.Yellow
+        is StreamState.Live -> "● 直播中" to Color.Red
+        is StreamState.Reconnecting -> "正在重新连接 ${state.attempt + 1}/${state.maxAttempts}" to Color(0xFFFF8800)
+        is StreamState.Stopping -> "正在停止…" to Color.Yellow
         is StreamState.Stopped -> stoppedLabel(state.reason)
     }
 
@@ -556,40 +556,40 @@ private fun ConnectionStateLabel(
 }
 
 private fun stoppedLabel(reason: StopReason): Pair<String, Color> = when (reason) {
-    StopReason.USER_REQUEST -> "Stopped" to Color.White
-    StopReason.ERROR_PROFILE -> "Profile Missing" to Color.Red
-    StopReason.ERROR_AUTH -> "Auth Failed" to Color.Red
-    StopReason.ERROR_ENCODER -> "Encoder Error" to Color.Red
-    StopReason.ERROR_CAMERA -> "Camera Error" to Color.Red
-    StopReason.ERROR_AUDIO -> "Audio Error" to Color.Red
-    StopReason.THERMAL_CRITICAL -> "Overheated" to Color.Red
-    StopReason.BATTERY_CRITICAL -> "Low Battery" to Color.Red
+    StopReason.USER_REQUEST -> "已停止" to Color.White
+    StopReason.ERROR_PROFILE -> "配置不存在" to Color.Red
+    StopReason.ERROR_AUTH -> "认证失败" to Color.Red
+    StopReason.ERROR_ENCODER -> "编码器错误" to Color.Red
+    StopReason.ERROR_CAMERA -> "相机错误" to Color.Red
+    StopReason.ERROR_AUDIO -> "音频错误" to Color.Red
+    StopReason.THERMAL_CRITICAL -> "设备过热" to Color.Red
+    StopReason.BATTERY_CRITICAL -> "电量过低" to Color.Red
 }
 
 private fun stoppedMessage(reason: StopReason, detail: String?): String {
     val base = when (reason) {
         StopReason.ERROR_PROFILE ->
-            "No endpoint profile found. Configure an endpoint in Settings > Endpoints."
+            "未找到推流端点配置。请在“设置 > 推流端点”中进行配置。"
 
         StopReason.ERROR_AUTH ->
-            "Server rejected authentication. Verify stream key/username/password."
+            "服务器拒绝了认证，请检查推流密钥、用户名和密码。"
 
         StopReason.ERROR_CAMERA ->
-            "Camera error while preparing stream. Check camera permission and close other camera apps."
+            "准备推流时发生相机错误，请检查相机权限并关闭占用相机的其他应用。"
 
         StopReason.ERROR_AUDIO ->
-            "Microphone/audio error while preparing stream. Check mic permission and close apps using audio input."
+            "准备推流时发生麦克风或音频错误，请检查麦克风权限并关闭占用麦克风的其他应用。"
 
         StopReason.ERROR_ENCODER ->
-            "Could not connect to the streaming endpoint. Verify URL, network, and ingest server status."
+            "无法连接推流端点，请检查地址、网络和接收服务器状态。"
 
         StopReason.THERMAL_CRITICAL ->
-            "Streaming stopped: device overheated. Let the device cool down before retrying."
+            "推流已停止：设备过热，请让设备冷却后再试。"
 
         StopReason.BATTERY_CRITICAL ->
-            "Streaming stopped: battery critically low. Charge device and try again."
+            "推流已停止：电量过低，请充电后再试。"
 
-        StopReason.USER_REQUEST -> "Stream stopped"
+        StopReason.USER_REQUEST -> "推流已停止"
     }
 
     return if (detail.isNullOrBlank()) base else "$base\n$detail"

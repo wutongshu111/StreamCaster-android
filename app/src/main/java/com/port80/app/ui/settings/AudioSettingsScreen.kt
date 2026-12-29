@@ -54,12 +54,12 @@ fun AudioSettingsScreen(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("Audio Settings") },
+                title = { Text("音频设置") },
                 navigationIcon = {
                     IconButton(onClick = onNavigateBack) {
                         Icon(
                             imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                            contentDescription = "Navigate back"
+                            contentDescription = "返回"
                         )
                     }
                 }
@@ -75,7 +75,7 @@ fun AudioSettingsScreen(
         ) {
             // ── Audio Bitrate ───────────────────────────────────────
 
-            SectionHeader("Audio Bitrate")
+            SectionHeader("音频码率")
 
             AudioBitratePicker(
                 selected = currentBitrate,
@@ -84,7 +84,7 @@ fun AudioSettingsScreen(
 
             // ── Sample Rate ─────────────────────────────────────────
 
-            SectionHeader("Sample Rate")
+            SectionHeader("采样率")
 
             SampleRatePicker(
                 selected = currentSampleRate,
@@ -93,16 +93,16 @@ fun AudioSettingsScreen(
 
             // ── Channel Mode ────────────────────────────────────────
 
-            SectionHeader("Channel Mode")
+            SectionHeader("声道模式")
 
             // ListItem is a Material3 component for standard list rows.
             // It handles padding, typography, and alignment automatically.
             ListItem(
-                headlineContent = { Text("Stereo") },
+                headlineContent = { Text("立体声") },
                 supportingContent = {
                     Text(
-                        if (currentStereo) "Two-channel audio"
-                        else "Single-channel (mono) audio"
+                        if (currentStereo) "双声道音频"
+                        else "单声道音频"
                     )
                 },
                 trailingContent = {
@@ -140,7 +140,7 @@ private fun AudioBitratePicker(
             value = "$selected kbps",
             onValueChange = {},
             readOnly = true,
-            label = { Text("Bitrate") },
+            label = { Text("码率") },
             trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded) },
             modifier = Modifier
                 .menuAnchor(MenuAnchorType.PrimaryNotEditable)
@@ -181,7 +181,7 @@ private fun SampleRatePicker(
             value = "${selected / 1000} kHz",
             onValueChange = {},
             readOnly = true,
-            label = { Text("Sample rate") },
+            label = { Text("采样率") },
             trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded) },
             modifier = Modifier
                 .menuAnchor(MenuAnchorType.PrimaryNotEditable)
