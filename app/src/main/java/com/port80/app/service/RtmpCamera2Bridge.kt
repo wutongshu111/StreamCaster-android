@@ -116,8 +116,8 @@ class RtmpCamera2Bridge(
         val audioReady: Boolean
         try {
             videoReady = camera.prepareVideo(
-                config.orientedWidth,
-                config.orientedHeight,
+                config.width,
+                config.height,
                 config.fps,
                 config.videoBitrateKbps * 1000,
                 config.keyframeIntervalSec,
