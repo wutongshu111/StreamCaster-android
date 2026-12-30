@@ -1,8 +1,6 @@
 package com.port80.app.di
 
-import com.port80.app.service.ActiveStreamStateProvider
 import com.port80.app.service.EncoderBridge
-import com.port80.app.service.MutableActiveStreamStateProvider
 import com.port80.app.service.NotificationController
 import com.port80.app.service.ProtocolAwareBridgeFactory
 import com.port80.app.service.StreamNotificationController
@@ -28,9 +26,4 @@ abstract class ServiceModule {
         impl: ProtocolAwareBridgeFactory
     ): EncoderBridge.Factory
 
-    @Binds
-    @Singleton
-    abstract fun bindActiveStreamStateProvider(
-        impl: MutableActiveStreamStateProvider
-    ): ActiveStreamStateProvider
 }

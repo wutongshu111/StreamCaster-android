@@ -23,7 +23,7 @@ StreamCaster 是一个原生 Android 直播推流应用，可将手机相机画�
 - MVVM + Hilt + StateFlow
 - RootEncoder：RTMP/RTMPS 和 SRT
 - Camera2 相机采集
-- CameraX + ML Kit 二维码扫描
+- 手动添加和管理推流端点
 - EncryptedSharedPreferences 加密保存推流密钥和密码
 - Gradle Kotlin DSL
 

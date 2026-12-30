@@ -1,6 +1,5 @@
 package com.port80.app.ui.settings
 
-import android.content.pm.PackageManager
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -10,13 +9,11 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.QrCodeScanner
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.Star
@@ -34,7 +31,6 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -42,7 +38,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
@@ -68,32 +63,14 @@ import com.port80.app.data.model.VideoCodec
 @Composable
 fun EndpointScreen(
     viewModel: EndpointViewModel = hiltViewModel(),
-    qrScanResult: String? = null,
-    onQrScanResultConsumed: () -> Unit = {},
-    onNavigateToQrScanner: () -> Unit = {},
     onNavigateBack: () -> Unit = {}
 ) {
-    val context = LocalContext.current
     // Collect the list of saved profiles and the currently-editing profile from the ViewModel.
     val profiles by viewModel.profiles.collectAsState()
     val editingProfile by viewModel.editingProfile.collectAsState()
-    val importDialogState by viewModel.importDialogState.collectAsState()
-    val isStreamActive by viewModel.isStreamActive.collectAsState()
-    val hasCamera = remember(context) {
-        context.packageManager.hasSystemFeature(PackageManager.FEATURE_CAMERA_ANY)
-    }
 
     // Track which profile the user wants to delete (shows confirmation dialog).
     var profileToDelete by remember { mutableStateOf<EndpointProfile?>(null) }
-    var showAddOptions by remember { mutableStateOf(false) }
-
-    // Navigation returns raw QR text through savedStateHandle. Consume it once
-    // so recomposition does not import the same QR code repeatedly.
-    LaunchedEffect(qrScanResult) {
-        val rawText = qrScanResult ?: return@LaunchedEffect
-        viewModel.onQrScanned(rawText)
-        onQrScanResultConsumed()
-    }
 
     Scaffold(
         topBar = {
@@ -109,9 +86,8 @@ fun EndpointScreen(
                 }
             )
         },
-        // Floating button opens a small chooser: manual entry or QR scan.
         floatingActionButton = {
-            FloatingActionButton(onClick = { showAddOptions = true }) {
+            FloatingActionButton(onClick = { viewModel.newProfile() }) {
                 Icon(Icons.Default.Add, contentDescription = "添加配置")
             }
         }
@@ -144,22 +120,6 @@ fun EndpointScreen(
         }
     }
 
-    if (showAddOptions) {
-        AddEndpointOptionsDialog(
-            hasCamera = hasCamera,
-            isStreamActive = isStreamActive,
-            onManualEntry = {
-                showAddOptions = false
-                viewModel.newProfile()
-            },
-            onScanQr = {
-                showAddOptions = false
-                onNavigateToQrScanner()
-            },
-            onDismiss = { showAddOptions = false }
-        )
-    }
-
     // ── Edit Dialog ─────────────────────────────────────────────
     // When editingProfile is non-null the ViewModel wants us to show the editor.
     editingProfile?.let { profile ->
@@ -182,138 +142,6 @@ fun EndpointScreen(
         )
     }
 
-    when (val state = importDialogState) {
-        EndpointImportDialogState.None -> Unit
-        EndpointImportDialogState.BlockedStreamActive -> MessageDialog(
-            title = "无法使用扫码器",
-            message = "扫码前请先停止当前推流。",
-            onDismiss = { viewModel.dismissImportDialog() }
-        )
-        is EndpointImportDialogState.InvalidPayload -> MessageDialog(
-            title = "二维码无效",
-            message = state.reason,
-            onDismiss = { viewModel.dismissImportDialog() }
-        )
-        is EndpointImportDialogState.ConfirmDuplicateUpdate -> ConfirmDuplicateDialog(
-            existingName = state.existingName,
-            onConfirm = { viewModel.confirmDuplicateUpdate() },
-            onDismiss = { viewModel.dismissImportDialog() }
-        )
-        EndpointImportDialogState.ConfirmDefault -> ConfirmDefaultDialog(
-            onConfirm = { viewModel.confirmDefaultImport(applyAsDefault = true) },
-            onSkip = { viewModel.confirmDefaultImport(applyAsDefault = false) },
-            onDismiss = { viewModel.dismissImportDialog() }
-        )
-    }
-}
-
-// ── Add Options Dialog ──────────────────────────────────────────
-
-/** Lets the user choose whether to type an endpoint or scan a QR code. */
-@Composable
-private fun AddEndpointOptionsDialog(
-    hasCamera: Boolean,
-    isStreamActive: Boolean,
-    onManualEntry: () -> Unit,
-    onScanQr: () -> Unit,
-    onDismiss: () -> Unit
-) {
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        title = { Text("添加端点") },
-        text = {
-            Column {
-                TextButton(onClick = onManualEntry, modifier = Modifier.fillMaxWidth()) {
-                    Text("手动输入")
-                }
-                TextButton(
-                    onClick = onScanQr,
-                    enabled = hasCamera && !isStreamActive,
-                    modifier = Modifier.fillMaxWidth()
-                ) {
-                    Icon(Icons.Default.QrCodeScanner, contentDescription = null)
-                    Spacer(modifier = Modifier.width(8.dp))
-                    Text("扫描二维码")
-                }
-                if (!hasCamera) {
-                    Text(
-                        text = "此设备没有相机，因此无法扫描二维码。",
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
-                } else if (isStreamActive) {
-                    Text(
-                        text = "扫描前请先停止推流或画面预览。",
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
-                }
-            }
-        },
-        confirmButton = {},
-        dismissButton = {
-            TextButton(onClick = onDismiss) { Text("取消") }
-        }
-    )
-}
-
-/** Simple message dialog for import errors and blocked scanner state. */
-@Composable
-private fun MessageDialog(
-    title: String,
-    message: String,
-    onDismiss: () -> Unit
-) {
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        title = { Text(title) },
-        text = { Text(message) },
-        confirmButton = {
-            TextButton(onClick = onDismiss) { Text("确定") }
-        }
-    )
-}
-
-/** Asks before replacing saved endpoint fields with QR-provided fields. */
-@Composable
-private fun ConfirmDuplicateDialog(
-    existingName: String,
-    onConfirm: () -> Unit,
-    onDismiss: () -> Unit
-) {
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        title = { Text("更新现有端点？") },
-        text = {
-            Text("已存在名为“$existingName”的匹配端点。是否使用扫码得到的网址和凭据更新它？")
-        },
-        confirmButton = {
-            TextButton(onClick = onConfirm) { Text("更新") }
-        },
-        dismissButton = {
-            TextButton(onClick = onDismiss) { Text("取消") }
-        }
-    )
-}
-
-/** QR payloads can request default status, but the user must approve it. */
-@Composable
-private fun ConfirmDefaultDialog(
-    onConfirm: () -> Unit,
-    onSkip: () -> Unit,
-    onDismiss: () -> Unit
-) {
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        title = { Text("设为默认端点？") },
-        text = { Text("二维码指定此端点为默认端点，是否应用该设置？") },
-        confirmButton = {
-            TextButton(onClick = onConfirm) { Text("设为默认") }
-        },
-        dismissButton = {
-            TextButton(onClick = onSkip) { Text("暂不设置") }
-        }
-    )
 }
 
 // ── Profile Card ────────────────────────────────────────────────

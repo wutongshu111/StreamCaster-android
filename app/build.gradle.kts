@@ -17,8 +17,8 @@ android {
         applicationId = "com.port80.app"
         minSdk = 23
         targetSdk = 35
-        versionCode = 1
-        versionName = "1.0.0"
+        versionCode = 2
+        versionName = "1.0.2"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
@@ -106,15 +106,6 @@ dependencies {
     implementation(libs.datastore.preferences)
     implementation(libs.security.crypto)
 
-    // ── QR endpoint import scanner ──
-    // CameraX is used only for the short-lived QR scanner in Settings. The
-    // streaming camera path still belongs to RootEncoder/RtmpCamera2.
-    implementation(libs.camera.core)
-    implementation(libs.camera.camera2)
-    implementation(libs.camera.lifecycle)
-    implementation(libs.camera.view)
-    implementation(libs.mlkit.barcode.scanning)
-
     // ── RootEncoder for RTMP streaming ──
     implementation(libs.rootencoder)
 
@@ -127,7 +118,4 @@ dependencies {
     testImplementation(libs.mockk)
     testImplementation(libs.coroutines.test)
     testImplementation(libs.arch.core.testing)
-    // Android's org.json classes are stubs in local JVM tests. This lets the
-    // QR parser tests run the same JSON logic without needing an emulator.
-    testImplementation(libs.json)
 }

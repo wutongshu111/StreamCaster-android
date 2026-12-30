@@ -69,7 +69,6 @@ class StreamingService : Service(), StreamingServiceControl, ConnectChecker {
     @Inject lateinit var settingsRepository: SettingsRepository
     @Inject lateinit var encoderBridgeFactory: EncoderBridge.Factory
     @Inject lateinit var deviceCapabilityQuery: DeviceCapabilityQuery
-    @Inject lateinit var activeStreamStateProvider: MutableActiveStreamStateProvider
 
     // -- State (owned exclusively by this service) --
     private val _streamState = MutableStateFlow<StreamState>(StreamState.Idle)
@@ -874,7 +873,6 @@ class StreamingService : Service(), StreamingServiceControl, ConnectChecker {
      */
     private fun updateStreamState(state: StreamState) {
         _streamState.value = state
-        activeStreamStateProvider.publish(state)
     }
 
     /** Create the notification channel (required on Android 8.0+). */
